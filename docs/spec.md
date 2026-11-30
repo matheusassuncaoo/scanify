@@ -64,7 +64,7 @@ Monorepo TypeScript com interface React, núcleo de documentos independente da U
 
 ## 7. Decisões pendentes
 
-1. Licença: MIT ou Apache-2.0 para código, após inventário de dependências e estratégia de contribuição.
+1. Licença do código: MIT, conforme `LICENSE` já existente; falta inventariar licenças das dependências e definir a estratégia de contribuição.
 2. Plataformas de lançamento: web + Android primeiro; iOS exige ambiente de build/teste Apple.
 3. Persistência padrão: sessão efêmera; projetos locais somente por opt-in (proposta).
 4. A assinatura do MVP será apenas visual, com nome e aviso claros.

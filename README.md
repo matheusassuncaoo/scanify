@@ -22,4 +22,4 @@ Capturar, ajustar, reconhecer texto e exportar documentos sem enviar o conteúdo
 2. Nenhuma conta, upload, analytics, rastreador ou armazenamento no servidor para funções principais.
 3. Persistência local opcional e explícita; exportação para arquivo como caminho confiável de backup.
 4. Recursos de privacidade descritos com precisão e verificáveis no código e em testes de rede.
-5. Código aberto, dependências auditáveis e licença definida antes da primeira distribuição.
+5. Código aberto sob licença MIT, com dependências e respectivas licenças auditáveis.
