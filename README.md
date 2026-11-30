@@ -4,7 +4,7 @@ Scanner de documentos livre, com processamento local e interface pensada primeir
 
 ## Visão
 
-Capturar, ajustar, reconhecer texto e exportar documentos sem enviar o conteúdo a servidores do Scanify. O usuário escolhe quando salvar ou compartilhar um arquivo. A versão web será uma PWA; Android e iOS poderão usar o mesmo núcleo de interface e processamento, com integrações nativas quando fizer sentido.
+Capturar, ajustar, reconhecer texto e exportar documentos sem enviar o conteúdo a servidores do Scanify. O usuário escolhe quando salvar ou compartilhar um arquivo. O produto inicial será uma PWA mobile first feita com Vite, React e TypeScript, acessível no navegador de celular ou computador. Empacotamento nativo fica condicionado aos testes da versão web.
 
 ## Documentação
 

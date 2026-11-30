@@ -8,32 +8,32 @@ Aplicativos de digitalização frequentemente pedem confiança para lidar com do
 
 ## 2. Plataformas e abordagem
 
-- **Web:** PWA responsiva, HTTPS, instalável e utilizável offline após instalação e download inicial dos recursos locais.
-- **Android e iOS:** empacotamento com Capacitor como hipótese inicial, compartilhando o núcleo web. Validar qualidade da câmera, arquivos, memória e OCR em aparelhos reais antes de fixar a arquitetura.
+- **Web primeiro:** PWA responsiva construída com Vite, React e TypeScript, servida por HTTPS, instalável quando o navegador permitir e utilizável offline após carregar os recursos locais necessários.
+- **Android e iOS:** acesso pelo navegador como alvo inicial. Empacotamento com Capacitor é possibilidade posterior, somente se testes mostrarem necessidade de recursos nativos. Validar câmera, arquivos, memória, OCR e instalação em aparelhos reais.
 - **Acessibilidade:** controles por toque, teclado e leitor de tela; alternativa à captura automática; respeito a `prefers-reduced-motion`.
 - **Idiomas iniciais:** português do Brasil na interface; OCR de português e inglês, com modelos distribuídos junto ao aplicativo ou baixados de fonte declarada somente mediante escolha do usuário.
 
 ### Decisão de arquitetura proposta
 
-Monorepo TypeScript com interface React, núcleo de documentos independente da UI e adaptadores separados para câmera, arquivos, OCR e persistência. Build estático, sem backend de documentos. Iniciar com OCR local via Tesseract.js/WebAssembly, empacotando código e modelos para uso offline; medir desempenho e precisão. Se a experiência móvel ficar aquém da meta, testar OCR nativo por plataforma preservando o contrato do núcleo. O ML Kit oferece OCR no dispositivo, mas seus modelos e dependências exigem revisão de privacidade, licença e comportamento de rede antes de adoção.
+Aplicação web TypeScript com Vite e React, núcleo de documentos independente da UI e adaptadores separados para câmera, arquivos, OCR e persistência. Build estático, sem backend de documentos. Usar `getUserMedia` para prévia da câmera em contexto seguro, preferindo a câmera traseira quando disponível; oferecer importação de imagem como alternativa. Estudar OpenCV.js ou processamento equivalente para sugerir contorno quadrilateral e correção de perspectiva local, com ajuste manual obrigatório. Iniciar OCR local via Tesseract.js/WebAssembly, empacotando código e modelos para uso offline; medir desempenho e precisão. Se a experiência móvel ficar aquém da meta, testar integrações nativas preservando o contrato do núcleo.
 
 ## 3. Fluxo principal
 
 1. Abrir o app e escolher **Escanear** ou **Importar**.
-2. Capturar uma ou várias páginas; visualizar imediatamente, sem upload.
-3. Detectar bordas e sugerir recorte; permitir ajuste manual sempre.
+2. Abrir a prévia da câmera com permissão pontual, preferir lente traseira e mostrar enquadramento; capturar uma ou várias páginas, sem upload. Se a câmera não estiver disponível, importar imagens.
+3. Identificar a área provável do documento na imagem e sugerir quatro cantos; permitir ajuste manual sempre. Captura automática por estabilidade só entra após teste de precisão e usabilidade.
 4. Corrigir perspectiva, rotação, contraste e cor; oferecer desfazer e manter original durante a sessão.
 5. Rodar OCR local sob comando do usuário; exibir texto e permitir correções.
 6. Reordenar páginas, adicionar anotação ou assinatura visual, conferir resultado.
-7. Exportar PDF com camada de texto, PDF somente imagem, JPG/PNG ou texto. Escolher destino pelo sistema operacional.
+7. Gerar PDF com camada de texto, PDF somente imagem, JPG/PNG ou texto e acionar o download/compartilhamento permitido pelo navegador e sistema operacional.
 8. Se o usuário ativar **Projetos neste dispositivo**, salvar localmente; oferecer exclusão e exportação de backup.
 
 ## 4. Requisitos funcionais e aceite
 
 | ID | Prioridade | Requisito | Critério de aceite |
 | --- | --- | --- | --- |
-| F01 | MVP | Captura/importação de imagens | Permite câmera e seleção de arquivo onde o navegador/sistema autoriza; erro e permissão negada têm saída clara. |
-| F02 | MVP | Edição de páginas | Recortar, girar, reordenar e corrigir perspectiva sem alterar o arquivo original até a exportação. |
+| F01 | MVP | Captura/importação de imagens | Abre câmera com permissão, tenta preferir lente traseira, captura foto e aceita imagem do dispositivo; erro e permissão negada têm saída clara. |
+| F02 | MVP | Identificação e edição de páginas | Sugere contorno do documento e permite corrigir seus quatro cantos; recorta, gira, reordena e corrige perspectiva sem alterar o arquivo original até a exportação. |
 | F03 | MVP | OCR local | OCR de pt-BR/en funciona offline após recursos disponíveis; texto é revisável e não há requisição contendo páginas ou texto. |
 | F04 | MVP | PDF e imagem | Exporta PDF multipágina, com opção de camada de texto, e JPG/PNG por página; arquivo abre em leitores comuns. |
 | F05 | MVP | Assinatura visual | Desenhar ou inserir imagem de rubrica, posicionar e exportar; interface não a apresenta como assinatura certificada ou verificação de identidade. |
@@ -56,7 +56,7 @@ Monorepo TypeScript com interface React, núcleo de documentos independente da U
 
 | Etapa | Resultado verificável |
 | --- | --- |
-| 0 — Descoberta | Protótipos de câmera, recorte, OCR offline e exportação PDF em Android/iOS/web; decisão de arquitetura baseada em medições. |
+| 0 — Descoberta | Protótipos web de câmera, detecção de bordas, recorte, OCR offline e download de PDF testados em navegadores de Android, iOS e desktop; decisão de arquitetura baseada em medições. |
 | 1 — MVP | F01–F06, UI acessível, testes de rede, documentação de privacidade e licença open source. |
 | 2 — Trabalho local | F07–F08, criptografia opcional de projetos persistidos e backup. |
 | 3 — Formatos avançados | Prova de conceito DOCX/PPTX; implementar apenas formatos com fidelidade aceitável. |
@@ -65,14 +65,18 @@ Monorepo TypeScript com interface React, núcleo de documentos independente da U
 ## 7. Decisões pendentes
 
 1. Licença do código: MIT, conforme `LICENSE` já existente; falta inventariar licenças das dependências e definir a estratégia de contribuição.
-2. Plataformas de lançamento: web + Android primeiro; iOS exige ambiente de build/teste Apple.
+2. Lançamento: PWA web para Android, iOS e desktop; testar instalação e recursos em cada navegador. App nas lojas fica para decisão posterior.
 3. Persistência padrão: sessão efêmera; projetos locais somente por opt-in (proposta).
 4. A assinatura do MVP será apenas visual, com nome e aviso claros.
 5. Os formatos Word/slides podem entrar inicialmente como importação de imagens ou PDF; conversão editável precisa de pesquisa.
 
 ## Referências técnicas
 
-- [Capacitor: plataformas web, Android e iOS](https://capacitorjs.com/docs/getting-started/environment-setup)
+- [Vite: projeto React + TypeScript](https://vite.dev/guide/)
+- [MDN: câmera com `getUserMedia` e contexto seguro](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia)
+- [OpenCV.js: processamento de frames da câmera](https://docs.opencv.org/4.1.2/dd/d00/tutorial_js_video_display.html)
+- [MDN: instalação de PWA](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable)
+- [MDN: download de arquivos pelo navegador](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a)
 - [Tesseract.js: OCR em navegador via WebAssembly](https://github.com/naptha/tesseract.js/)
 - [ML Kit: reconhecimento de texto no dispositivo](https://developers.google.com/ml-kit/vision/text-recognition/v2/android)
 - [PDF.js: visualização de PDF](https://mozilla.github.io/pdf.js/getting_started/)
