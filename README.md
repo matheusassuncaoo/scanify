@@ -1,6 +1,6 @@
 # Scanify
 
-Scanner de documentos livre, com processamento local e interface pensada primeiro para celular. Este repositório está na fase de especificação; ainda não há aplicativo funcional.
+Scanner de documentos livre, com processamento local e interface pensada primeiro para celular. O repositório já contém um protótipo web funcional; os recursos avançados seguem em desenvolvimento.
 
 ## Visão
 
@@ -14,7 +14,27 @@ Capturar, ajustar, reconhecer texto e exportar documentos sem enviar o conteúdo
 
 ## Estado
 
-**Viável, com escopo progressivo.** O primeiro produto deverá cobrir câmera/importação, recorte, correção de perspectiva, páginas múltiplas, OCR local, PDF pesquisável, exportação de imagem e anotação/assinatura visual. Conversões editáveis de Word e slides e assinaturas eletrônicas com identidade verificável exigem etapas posteriores e investigação própria.
+**Protótipo inicial.** Já permite abrir a câmera pelo navegador ou câmera nativa do celular, escolher imagens existentes da galeria, reunir várias páginas, girar, ajustar contraste, aplicar preto e branco e baixar JPG ou PDF de imagem. O app pode ser instalado como PWA e seu código está disponível offline após o primeiro carregamento.
+
+**Próximas etapas:** detecção de bordas, recorte/perspectiva, OCR local, PDF pesquisável e assinatura visual. Conversões editáveis de Word e slides e assinaturas eletrônicas verificáveis exigem investigação própria. O PDF atual ainda não contém camada de texto.
+
+## Rodar localmente
+
+Requer Node.js compatível com Vite 8 e npm.
+
+```bash
+npm install
+npm run dev
+```
+
+Abra o endereço indicado pelo Vite. Em produção, a câmera ao vivo exige HTTPS; em desenvolvimento, `localhost` funciona. Para gerar o site estático:
+
+```bash
+npm run build
+npm run preview
+```
+
+Os documentos importados ficam apenas na memória da aba nesta versão. Exporte o resultado antes de fechar ou recarregar a página.
 
 ## Princípios
 

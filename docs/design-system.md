@@ -10,7 +10,7 @@ Interface mobile first, calma e direta, com sensação de fluidez inspirada em i
 
 | Token | Proposta inicial | Uso |
 | --- | --- | --- |
-| Fonte UI | `Inter`, com fallback `system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif` | Interface; licença da fonte a registrar no projeto |
+| Fonte UI | `system-ui, sans-serif` no protótipo | Evita requisições a servidores de fontes; avaliar fonte local futuramente |
 | Corpo | 16 px, line-height 1,5 | Texto principal em mobile |
 | Títulos | Escala 20/28/36 px; peso 600–700 | Hierarquia curta e clara |
 | Espaçamento | Base de 4 px; passos 8/12/16/24/32 | Ritmo consistente |
