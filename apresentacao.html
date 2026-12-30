@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#071013" />
+    <meta name="author" content="Matheus Assunção da Cunha" />
+    <meta name="description" content="Um scanner sem anúncio que não manda seu documento para a internet. Projeto de Matheus Assunção da Cunha." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Scanify" />
+    <meta property="og:title" content="Para onde vai a foto do seu documento?" />
+    <meta property="og:description" content="O Scanify escaneia, converte e assina sem mandar seu documento para a internet. Gratuito e de código aberto." />
+    <meta property="og:url" content="https://matheusassuncaoo.github.io/scanify/apresentacao.html" />
+    <meta property="og:image" content="https://matheusassuncaoo.github.io/scanify/previa.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Scanify: o scanner que não envia seus documentos para ninguém" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/icon-192.png" />
+    <title>Scanify: documentos que não saem do aparelho</title>
+  </head>
+  <body>
+    <header class="top"><a class="brand" href="./">Scanify</a><nav><button id="lang" type="button">English</button><a class="open" href="./">Abrir o app</a></nav></header>
+    <main>
+      <section class="hero">
+        <h1>Para onde vai a foto do seu RG?</h1>
+        <p>Eu usava aplicativo de scanner cheio de anúncio e não sabia responder. Então fiz o Scanify: ele escaneia, converte e assina sem mandar seu documento para a internet.</p>
+        <div class="actions"><a class="cta" href="./">Abrir o app</a><a class="ghost" href="https://github.com/matheusassuncaoo/scanify" rel="noopener">Ver o código</a></div>
+        <p class="by">Um projeto de <a href="https://github.com/matheusassuncaoo" rel="noopener">Matheus Assunção da Cunha</a></p>
+      </section>
+
+      <section class="pain" aria-label="O problema e a solução">
+        <div class="stage">
+          <div class="theater" aria-hidden="true">
+            <div class="phone">
+              <div class="ad a1"><small>Anúncio</small>Ganhe moedas agora!</div>
+              <div class="ad a2"><small>Anúncio</small>Espere 5 segundos…</div>
+              <div class="ad a3"><small>Anúncio</small>Baixe este jogo</div>
+              <div class="ad a4"><small>Anúncio</small>Oferta só hoje</div>
+              <div class="safe">Fica aqui</div>
+            </div>
+            <div class="where w1">?</div><div class="where w2">?</div><div class="where w3">?</div>
+            <div class="idc copy"><b>IDENTIDADE</b><i></i><span></span><span></span><span></span></div><div class="idc copy"><b>IDENTIDADE</b><i></i><span></span><span></span><span></span></div><div class="idc copy"><b>IDENTIDADE</b><i></i><span></span><span></span><span></span></div>
+            <div class="idc real"><b>IDENTIDADE</b><i></i><span></span><span></span><span></span></div>
+          </div>
+          <ol class="steps">
+            <li><h2>Eu só queria um PDF</h2><p>Tirar foto de um documento e enviar. Deveria ser simples.</p></li>
+            <li><h2>Aí vinha anúncio</h2><p>Um atrás do outro, bem no meio de uma coisa séria.</p></li>
+            <li><h2>E o meu documento?</h2><p>Eu não sabia para onde ele ia, quem podia ver nem quando seria apagado.</p></li>
+            <li><h2>Então eu fiz o meu</h2><p>Sem anúncio e sem cadastro. O documento nasce, é usado e some dentro do seu aparelho.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="scene" aria-label="Como a digitalização funciona">
+        <div class="stage">
+          <div class="desk" id="desk">
+            <canvas id="photo" role="img" aria-label="Recibo fotografado torto sobre uma mesa"></canvas>
+            <canvas id="clean" role="img" aria-label="O mesmo recibo, endireitado e limpo"></canvas>
+            <svg id="outline" aria-hidden="true"><polygon pathLength="1" /><g></g></svg>
+            <div class="beam" aria-hidden="true"></div>
+          </div>
+          <ol class="steps">
+            <li><h2>Você tira a foto</h2><p>Pode ser torta, na mesa e com sombra. É assim na vida real.</p></li>
+            <li><h2>Ele acha a folha</h2><p>O app procura as linhas retas da imagem e descobre os quatro cantos do papel. <output id="t-detect">Medindo…</output></p></li>
+            <li><h2>Desentorta</h2><p>Um cálculo puxa cada canto para o lugar, como esticar um lençol na cama.</p></li>
+            <li><h2>E limpa</h2><p>A sombra sai, o papel fica branco e a tinta continua. <output id="t-render">Medindo…</output></p></li>
+          </ol>
+        </div>
+        <p class="proof">Isso não é vídeo. Seu aparelho acabou de fazer o trabalho, e os tempos são dele.</p>
+      </section>
+
+      <section class="examples"><div class="rail">
+        <h2>Na prática</h2>
+        <article data-mini="rg"><svg viewBox="0 0 320 200" aria-hidden="true"><rect class="pp" x="95" y="8" width="130" height="184" rx="6"/><g class="a"><rect class="card" x="118" y="34" width="84" height="53" rx="5"/><rect class="tint" x="125" y="44" width="20" height="26" rx="3"/><rect class="ln" x="152" y="46" width="40" height="5" rx="2.5"/><rect class="ln" x="152" y="57" width="30" height="5" rx="2.5"/><rect class="ln" x="152" y="68" width="36" height="5" rx="2.5"/></g><g class="b"><rect class="card" x="118" y="110" width="84" height="53" rx="5"/><rect class="tint" x="125" y="120" width="20" height="26" rx="3"/><rect class="ln" x="152" y="122" width="40" height="5" rx="2.5"/><rect class="ln" x="152" y="133" width="30" height="5" rx="2.5"/><rect class="ln" x="152" y="144" width="36" height="5" rx="2.5"/></g></svg><h3>Mandar o RG para a imobiliária</h3><p>Você fotografa a frente e o verso. O Scanify junta os dois numa folha A4, no tamanho certo para imprimir.</p></article>
+        <article data-mini="recibo"><svg viewBox="0 0 320 200" aria-hidden="true"><rect class="pp" x="85" y="8" width="150" height="184" rx="6"/><rect class="ln" x="100" y="26" width="70" height="5" rx="2.5"/><rect class="ln" x="100" y="48" width="120" height="5" rx="2.5"/><rect class="ln" x="100" y="60" width="104" height="5" rx="2.5"/><rect class="ln" x="100" y="72" width="112" height="5" rx="2.5"/><rect class="mark" x="96" y="98" width="128" height="22" rx="5"/><rect class="ln" x="100" y="107" width="46" height="5" rx="2.5"/><rect class="ln" x="178" y="107" width="40" height="5" rx="2.5"/><rect class="ln" x="100" y="136" width="96" height="5" rx="2.5"/><rect class="ln" x="100" y="148" width="60" height="5" rx="2.5"/><g class="chip"><rect x="152" y="146" width="138" height="38" rx="19"/><text x="221" y="171">R$ 1.850,00</text></g></svg><h3>Achar o valor de um recibo</h3><p>Ele lê o que está escrito na foto. Dá para buscar, copiar e corrigir o texto.</p></article>
+        <article data-mini="contrato"><svg viewBox="0 0 320 200" aria-hidden="true"><rect class="pp" x="85" y="8" width="150" height="184" rx="6"/><rect class="ln" x="100" y="26" width="84" height="5" rx="2.5"/><rect class="ln" x="100" y="48" width="120" height="5" rx="2.5"/><rect class="ln" x="100" y="60" width="112" height="5" rx="2.5"/><rect class="ln" x="100" y="72" width="118" height="5" rx="2.5"/><rect class="ln" x="100" y="84" width="100" height="5" rx="2.5"/><rect class="ln" x="100" y="96" width="70" height="5" rx="2.5"/><rect class="ln" x="130" y="160" width="86" height="5" rx="2.5"/><path class="pen" pathLength="1" d="M134 152c8-30 16-30 14-8s10-22 18-14 2 20 12 8 12-16 16-4 10 2 16-4"/><g class="chip"><circle cx="248" cy="46" r="25"/><path class="lock" d="M241 44v-5a7 7 0 0 1 14 0v5m-17 0h20v14h-20z"/></g></svg><h3>Assinar um contrato</h3><p>Assine com o dedo, ponha uma senha no PDF e envie para quem precisa.</p></article>
+        <article data-mini="prova"><svg viewBox="0 0 320 200" aria-hidden="true"><rect class="pp" x="85" y="8" width="150" height="184" rx="6"/><rect class="ln" x="100" y="26" width="84" height="5" rx="2.5"/><rect class="ln" x="100" y="50" width="120" height="5" rx="2.5"/><rect class="ln" x="100" y="62" width="80" height="5" rx="2.5"/><rect class="ln" x="100" y="92" width="120" height="5" rx="2.5"/><rect class="ln" x="100" y="104" width="80" height="5" rx="2.5"/><rect class="ln" x="100" y="134" width="120" height="5" rx="2.5"/><rect class="ln" x="100" y="146" width="80" height="5" rx="2.5"/><g class="red"><path pathLength="1" d="M182 60l8 10 18-24"/><path pathLength="1" d="M186 98l20 20m0-20l-20 20"/><path pathLength="1" d="M182 146l8 10 18-24"/></g></svg><h3>Refazer uma prova</h3><p>Ele apaga a caneta colorida da correção e deixa só o que foi impresso.</p></article>
+        <article data-mini="livro"><svg viewBox="0 0 320 200" aria-hidden="true"><g class="a"><rect class="pp" x="38" y="26" width="112" height="148" rx="6"/><rect class="ln" x="52" y="46" width="60" height="5" rx="2.5"/><rect class="ln" x="52" y="66" width="84" height="5" rx="2.5"/><rect class="ln" x="52" y="78" width="76" height="5" rx="2.5"/><rect class="ln" x="52" y="90" width="82" height="5" rx="2.5"/><rect class="ln" x="52" y="102" width="70" height="5" rx="2.5"/><rect class="ln" x="52" y="114" width="84" height="5" rx="2.5"/><rect class="ln" x="52" y="126" width="50" height="5" rx="2.5"/></g><g class="b"><rect class="pp" x="170" y="26" width="112" height="148" rx="6"/><rect class="ln" x="184" y="46" width="48" height="5" rx="2.5"/><rect class="ln" x="184" y="66" width="84" height="5" rx="2.5"/><rect class="ln" x="184" y="78" width="80" height="5" rx="2.5"/><rect class="ln" x="184" y="90" width="70" height="5" rx="2.5"/><rect class="ln" x="184" y="102" width="84" height="5" rx="2.5"/><rect class="ln" x="184" y="114" width="76" height="5" rx="2.5"/><rect class="ln" x="184" y="126" width="62" height="5" rx="2.5"/></g></svg><h3>Estudar por um livro</h3><p>Uma foto do livro aberto vira duas páginas retas, já separadas.</p></article>
+        <article data-mini="planilha"><svg viewBox="0 0 320 200" aria-hidden="true"><g class="a"><rect class="pp" x="20" y="40" width="124" height="120" rx="6"/><rect class="head" x="20" y="40" width="124" height="24" rx="6"/><path class="grid" d="M20 88h124M20 112h124M20 136h124M61 64v96M103 64v96"/></g><path class="arrow" pathLength="1" d="M156 100h32m-11-11l11 11-11 11"/><g class="b"><rect class="pp" x="200" y="20" width="100" height="142" rx="6"/><rect class="ln" x="214" y="44" width="72" height="5" rx="2.5"/><rect class="ln" x="214" y="58" width="60" height="5" rx="2.5"/><rect class="ln" x="214" y="72" width="70" height="5" rx="2.5"/><rect class="ln" x="214" y="86" width="44" height="5" rx="2.5"/><g class="chip"><rect x="222" y="128" width="78" height="38" rx="19"/><text x="261" y="153">PDF</text></g></g></svg><h3>Enviar uma planilha</h3><p>Excel, Word e PowerPoint viram PDF. E o PDF também faz o caminho de volta.</p></article>
+      </div></section>
+      <p class="more">São 24 ferramentas ao todo. Também dá para juntar, dividir, girar e organizar PDFs, colocar marca-d’água e trocar o filtro da foto.</p>
+
+      <section class="zero">
+        <p class="count"><span id="outside">0</span></p>
+        <div><h2>Privacidade em primeiro lugar</h2>
+        <p>Esse é o número de vezes que esta página falou com outro site desde que você entrou. Não precisa acreditar em mim: aperte o botão e veja o navegador barrar.</p>
+        <button id="try">Tentar vazar um dado</button>
+        <p id="leak" role="status"></p></div>
+      </section>
+
+      <section class="days">
+        <div class="sheet" aria-hidden="true"><div class="idc"><b>IDENTIDADE</b><i></i><span></span><span></span><span></span></div></div>
+        <div><p class="left"><span id="left">90</span> dias</p>
+        <h2>Depois, ele some sozinho</h2>
+        <p>O documento fica trancado no aparelho e é apagado em 90 dias. Você pode baixar para 30, 7 ou 1 dia, e também colocar um código para abrir o app.</p></div>
+      </section>
+
+      <section class="choices">
+        <h2>Como eu fiz</h2>
+        <dl>
+          <div><dt>Por que é um site, e não um app de loja?</dt><dd>O mesmo endereço serve para Android, iPhone e computador. Você cria o atalho na tela inicial e ele abre até sem internet.</dd></div>
+          <div><dt>Como ele encontra o papel tão rápido?</dt><dd>Escrevi o detector do zero. A primeira versão levava 508 milésimos de segundo. Achei o trecho que travava, refiz a conta e caiu para 21.</dd></div>
+          <div><dt>Tem inteligência artificial?</dt><dd>Nenhuma IA na internet vê seu documento, e não há IA generativa no app. Achar a folha e tirar a sombra é matemática. Só a leitura de texto usa uma rede neural pequena, o Tesseract, que roda dentro do aparelho.</dd></div>
+          <div><dt>Como os documentos ficam trancados?</dt><dd>Com AES-256, um padrão de criptografia usado no mundo todo. Com o código ativado, sem ele ninguém abre, nem eu.</dd></div>
+          <div><dt>E o computador quântico?</dt><dd>No futuro, ele pode quebrar parte da criptografia de hoje. O AES-256 que guarda os documentos já é forte contra isso. Para enviar a alguém, o Scanify soma o método atual a um novo, o ML-KEM, padrão pós-quântico do governo americano.</dd></div>
+          <div><dt>O que foi usado?</dt><dd>React, TypeScript e Vite no app. Web Workers para não travar a tela, IndexedDB para guardar, Web Crypto para trancar e GSAP nas animações desta página.</dd></div>
+        </dl>
+      </section>
+
+      <section class="limits">
+        <h2>O que ele ainda não faz</h2>
+        <ul>
+          <li>Arquivos do Office muito enfeitados perdem gráficos e parte do visual na conversão.</li>
+          <li>A assinatura é um desenho no papel. Não substitui certificado digital.</li>
+          <li>Sem o código ativado, quem pegar seu aparelho desbloqueado consegue ver os documentos.</li>
+        </ul>
+      </section>
+
+      <section class="end">
+        <h2>Ligue o modo avião e teste.</h2>
+        <a class="cta" href="./">Abrir o app</a>
+        <div class="author"><p>Feito por</p><strong>Matheus Assunção da Cunha</strong><a class="ghost" href="https://github.com/matheusassuncaoo" rel="noopener">github.com/matheusassuncaoo</a></div>
+      </section>
+    </main>
+    <script type="module" src="/src/apresentacao/main.ts"></script>
+  </body>
+</html>

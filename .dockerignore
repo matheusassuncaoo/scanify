@@ -1,0 +1,9 @@
+.git
+.github
+node_modules
+dist
+public/ocr
+public/pdf
+public/licencas.txt
+*.md
+docs

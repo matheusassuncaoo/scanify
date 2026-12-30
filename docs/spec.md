@@ -1,6 +1,8 @@
-# Especificação inicial — Scanify
+# Especificação inicial: Scanify
 
-Status: proposta para discussão. Data: 2026-11-29. Esta especificação define o produto pretendido, não afirma que os recursos já existem.
+Status: versão 0.2 implementada. Data: 2026-12-27.
+
+> **Situação da 0.2.** F01 a F05, F07 e F08 estão implementados. F06 mudou por decisão do produto: em vez de sessão efêmera, os documentos ficam cifrados no aparelho por **90 dias a partir da digitalização** e depois são apagados. F09 foi implementado com escopo limitado (veja os limites no README). F10 segue fora. A detecção de bordas usa código próprio, não OpenCV.js. **Pendente:** validação em aparelhos Android e iOS reais, Firefox e Safari. As seções abaixo são a proposta original.
 
 ## 1. Problema e objetivo
 
@@ -11,7 +13,7 @@ Aplicativos de digitalização frequentemente pedem confiança para lidar com do
 - **Web primeiro:** PWA responsiva construída com Vite, React e TypeScript, servida por HTTPS, instalável quando o navegador permitir e utilizável offline após carregar os recursos locais necessários.
 - **Android e iOS:** acesso pelo navegador como alvo inicial. Empacotamento com Capacitor é possibilidade posterior, somente se testes mostrarem necessidade de recursos nativos. Validar câmera, arquivos, memória, OCR e instalação em aparelhos reais.
 - **Acessibilidade:** controles por toque, teclado e leitor de tela; alternativa à captura automática; respeito a `prefers-reduced-motion`.
-- **Idiomas iniciais:** português do Brasil na interface; OCR de português e inglês, com modelos distribuídos junto ao aplicativo ou baixados de fonte declarada somente mediante escolha do usuário.
+- **Idiomas:** interface em português do Brasil e inglês, detectada pelo idioma do aparelho e ajustável; OCR de português e inglês, com modelos distribuídos junto ao aplicativo ou baixados de fonte declarada somente mediante escolha do usuário.
 
 ### Decisão de arquitetura proposta
 
@@ -56,17 +58,17 @@ Aplicação web TypeScript com Vite e React, núcleo de documentos independente 
 
 | Etapa | Resultado verificável |
 | --- | --- |
-| 0 — Descoberta | Protótipos web de câmera, detecção de bordas, recorte, OCR offline e download de PDF testados em navegadores de Android, iOS e desktop; decisão de arquitetura baseada em medições. |
-| 1 — MVP | F01–F06, UI acessível, testes de rede, documentação de privacidade e licença open source. |
-| 2 — Trabalho local | F07–F08, criptografia opcional de projetos persistidos e backup. |
-| 3 — Formatos avançados | Prova de conceito DOCX/PPTX; implementar apenas formatos com fidelidade aceitável. |
-| 4 — Assinatura verificável | Projeto separado, com revisão jurídica e de segurança. |
+| 0. Descoberta | Protótipos web de câmera, detecção de bordas, recorte, OCR offline e download de PDF testados em navegadores de Android, iOS e desktop; decisão de arquitetura baseada em medições. |
+| 1. MVP | F01–F06, UI acessível, testes de rede, documentação de privacidade e licença open source. |
+| 2. Trabalho local | F07–F08, criptografia opcional de projetos persistidos e backup. |
+| 3. Formatos avançados | Prova de conceito DOCX/PPTX; implementar apenas formatos com fidelidade aceitável. |
+| 4. Assinatura verificável | Projeto separado, com revisão jurídica e de segurança. |
 
 ## 7. Decisões pendentes
 
-1. Licença do código: MIT, conforme `LICENSE` já existente; falta inventariar licenças das dependências e definir a estratégia de contribuição.
+1. Licença do código: MIT, conforme `LICENSE` já existente. Licenças das dependências em `licencas.txt`; contribuição em [CONTRIBUTING](../CONTRIBUTING.md).
 2. Lançamento: PWA web para Android, iOS e desktop; testar instalação e recursos em cada navegador. App nas lojas fica para decisão posterior.
-3. Persistência padrão: sessão efêmera; projetos locais somente por opt-in (proposta).
+3. ~~Persistência padrão~~ Decidido: guardar cifrado por 90 dias, com opções de 1, 7 e 30.
 4. A assinatura do MVP será apenas visual, com nome e aviso claros.
 5. Os formatos Word/slides podem entrar inicialmente como importação de imagens ou PDF; conversão editável precisa de pesquisa.
 

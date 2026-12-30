@@ -1,0 +1,19 @@
+name: Problema / Bug
+description: Algo não funciona como deveria / Something is broken
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**Não anexe documentos reais. / Do not attach real documents.** Falha de segurança? Use o [aviso privado](https://github.com/matheusassuncaoo/scanify/security/advisories/new)."
+  - type: textarea
+    id: what
+    attributes: { label: "O que aconteceu e o que você esperava? / What happened and what did you expect?" }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: "Passos / Steps" }
+    validations: { required: true }
+  - type: input
+    id: env
+    attributes: { label: "Aparelho, navegador e versão do Scanify / Device, browser and Scanify version", placeholder: "Galaxy S24, Chrome 148, Scanify 0.2.0" }
+    validations: { required: true }

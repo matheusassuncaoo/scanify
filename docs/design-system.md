@@ -1,6 +1,8 @@
-# Design system inicial — Scanify
+# Design system inicial: Scanify
 
-Status: direção visual proposta; validar com protótipo e pessoas usuárias. Data: 2026-11-29.
+Status: aplicado na versão 0.2. Data: 2026-12-27. Os valores em uso estão no início de `src/styles.css`, que prevalece sobre a tabela abaixo.
+
+Mudanças em relação à proposta: fonte do sistema da Apple com Inter local nos demais aparelhos; vidro fosco também em cartões e listas, sobre fundo controlado; transições entre telas com View Transitions; ações principais numa barra flutuante ao alcance do polegar. `prefers-reduced-motion` desliga deslocamentos no app e na apresentação.
 
 ## Princípios
 

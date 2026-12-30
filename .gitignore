@@ -5,3 +5,6 @@ dist/
 .env.*
 !.env.example
 vite-starter/
+public/ocr/
+public/pdf/
+public/licencas.txt

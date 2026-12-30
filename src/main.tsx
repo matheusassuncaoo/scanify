@@ -1,10 +1,9 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import './index.css'
-import ScanifyApp from './ScanifyApp.tsx'
+import '@fontsource-variable/inter/wght.css'
+import './styles.css'
+import App from './App.tsx'
+import { init } from './storage/library.ts'
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <ScanifyApp />
-  </StrictMode>,
-)
+init()
+createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)

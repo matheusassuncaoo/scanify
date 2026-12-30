@@ -1,6 +1,30 @@
-# Segurança e privacidade — proposta inicial
+# Segurança e privacidade: proposta inicial
 
-Status: modelo de ameaças inicial, a validar na implementação. Data: 2026-11-29.
+Status: atualizado para a versão 0.2. Data: 2026-12-27. Não houve auditoria externa.
+
+## Como está implementado
+
+| Controle | Implementação |
+| --- | --- |
+| Sem saída de dados | CSP com `connect-src 'self'`, no HTML e em `_headers`. O service worker também recusa pedidos a outras origens. OCR, fontes e motores são servidos pelo próprio app. |
+| Dados em repouso | AES-256-GCM (Web Crypto) com IV único por registro, no IndexedDB. Datas ficam em claro para permitir a limpeza; título, texto e imagens, não. |
+| Sem código de acesso | A chave fica no mesmo navegador. Protege pouco contra quem tem o aparelho desbloqueado. |
+| Com código de acesso | A chave é guardada apenas cifrada por outra, derivada do código com PBKDF2 (600 mil iterações). Sem o código não há recuperação. |
+| Retenção | 90 dias contados da digitalização; abrir ou editar não renova. A limpeza roda ao abrir, antes de listar documentos, e em segundo plano onde há Periodic Background Sync. |
+| Envio protegido | Formato `.scanify`: chave híbrida X25519 + ML-KEM-768 (construção X-Wing), HKDF-SHA-256 e AES-256-GCM. A chave secreta fica cifrada no aparelho. O formato **não prova quem enviou** e não oferece sigilo futuro: se a chave secreta vazar, arquivos antigos enviados para ela podem ser abertos. |
+| Arquivos importados | Limites de tamanho no leitor de ZIP e de PDF. Nenhum conteúdo importado é inserido como HTML. |
+
+**Verificado em 2026-12-27** no Chromium: envio a outro site bloqueado, uso com o servidor desligado, remoção de documento vencido com suas imagens, recusa de código errado e abertura do PDF protegido só com a senha certa.
+
+### Pós-quântico: o que muda e o que não muda
+
+- **Documentos guardados** usam AES-256, considerado resistente a ataques quânticos conhecidos. Um algoritmo de chave pública não acrescentaria nada ali. O ponto fraco realista é um código de acesso curto.
+- **Envio entre pessoas** depende de chave pública, que um computador quântico futuro poderia quebrar em arquivos coletados hoje. Por isso ele é híbrido.
+- **PDF com senha** usa AES-256 do próprio formato PDF. A força depende da senha.
+- **HTTPS** é negociado entre navegador e servidor, fora do controle do app, e só transporta o código do Scanify.
+- A implementação de ML-KEM é a `@noble/post-quantum`, sem auditoria independente até esta data. JavaScript também não garante execução em tempo constante.
+
+O texto abaixo é o modelo de ameaças original.
 
 ## Garantia pretendida e limites
 
@@ -12,8 +36,8 @@ Na web, **mesma origem não significa somente o dono do aparelho**: qualquer pes
 
 | Dados | Entrada | Processamento | Saída/retenção |
 | --- | --- | --- | --- |
-| Imagens/documentos | Câmera ou seletor de arquivos | Memória local, transformação e OCR | Exportação escolhida; persistência local só com opt-in |
-| Texto OCR | Gerado no dispositivo | Revisão e camada de texto | No PDF/texto exportado; cache local somente com projeto salvo |
+| Imagens/documentos | Câmera ou seletor de arquivos | Memória local, transformação e OCR | Exportação escolhida; cifrada no aparelho por até 90 dias |
+| Texto OCR | Gerado no dispositivo | Revisão e camada de texto | No PDF/texto exportado; cifrado junto com o documento |
 | Chaves/senha | Criadas ou informadas no dispositivo | Criptografia/descriptografia local | Nunca enviadas; não registrar em logs |
 | Código/modelos OCR | Build publicado pelo projeto | Cache de recursos do app | Sem embutir documentos no cache de recursos |
 
@@ -32,7 +56,7 @@ Na web, **mesma origem não significa somente o dono do aparelho**: qualquer pes
 
 Para projetos locais persistidos, a proposta é criptografia autenticada **AES-256-GCM** com chave gerada no dispositivo; usar IV único por operação e formato versionado para permitir migração. Na web, Web Crypto é a base. Se a chave depender de senha, derivá-la com KDF apropriado e parâmetros medidos nos dispositivos suportados; não guardar senha ou chave em claro junto ao conteúdo. Em móvel, avaliar armazenamento de chave no Keychain/Android Keystore. A escolha concreta, recuperação, perda de senha e integração entre plataformas exigem projeto e teste antes do recurso ser prometido.
 
-Criptografia **pós-quântica** não resolve o problema principal aqui. ML-KEM é mecanismo de estabelecimento de chave entre partes; o produto inicial não troca chaves com servidor. Priorizar criptografia simétrica consolidada, segurança do código, isolamento e modelo de chaves. Reavaliar padrões pós-quânticos somente se surgir sincronização ou compartilhamento criptográfico entre usuários.
+*(Decisão original, revista na 0.2 com a chegada do envio protegido.)* Criptografia **pós-quântica** não resolve o problema principal aqui. ML-KEM é mecanismo de estabelecimento de chave entre partes; o produto inicial não troca chaves com servidor. Priorizar criptografia simétrica consolidada, segurança do código, isolamento e modelo de chaves. Reavaliar padrões pós-quânticos somente se surgir sincronização ou compartilhamento criptográfico entre usuários.
 
 ## Ameaças prioritárias
 
@@ -40,7 +64,8 @@ Criptografia **pós-quântica** não resolve o problema principal aqui. ML-KEM �
 | --- | --- | --- |
 | Upload acidental por dependência/telemetria | Sem terceiros no runtime; testes de rede; revisão de build | Código comprometido na distribuição |
 | XSS/código injetado | CSP, sanitização, sem HTML de documento, dependências revisadas | Origem comprometida ou falha desconhecida |
-| Acesso ao perfil/aparelho desbloqueado | Sessão efêmera padrão; bloqueio por senha para projetos locais | Conteúdo aberto em memória e exportações |
+| Acesso ao perfil/aparelho desbloqueado | Prazo de retenção e código de acesso opcional | Conteúdo aberto em memória e exportações |
+| Outro site na mesma origem (ex.: outros projetos em `usuario.github.io`) | Código de acesso, que cifra a chave; domínio próprio | Sem código de acesso, uma página da mesma origem pode ler os documentos |
 | Perda de dados do navegador | Backup/exportação, aviso de quota e persistência | Usuário não exporta backup |
 | Arquivo malicioso ou bomba de memória | Limites, workers, parsers atualizados, corpus de testes | Vulnerabilidade em parser/codec |
 | Exposição em arquivo compartilhado | Fluxo de confirmação de exportação e nome neutro | App receptor e backup fora do controle do Scanify |

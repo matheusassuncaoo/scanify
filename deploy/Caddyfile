@@ -1,0 +1,8 @@
+# Domínio público: certificado automático (Let's Encrypt).
+# Rede interna sem internet: troque a linha "encode" por "tls /certs/scanify.crt /certs/scanify.key"
+# e monte a pasta de certificados da sua organização em /certs.
+{$SCANIFY_DOMAIN} {
+	encode
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy scanify:8080
+}
